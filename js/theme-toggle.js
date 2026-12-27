@@ -1,23 +1,29 @@
-// Glassy Animated Classy Light Mode Toggle (Replace old theme block with this)
 (function () {
-  const oldStyle = document.getElementById("site-theme-style");
-  if (oldStyle) oldStyle.remove();
-  const oldBtn = document.getElementById("site-theme-fab");
-  if (oldBtn) oldBtn.remove();
+  // Remove any old style/elements to prevent duplicates
+  ["site-theme-style", "classy-bg-layer", "site-theme-fab"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.remove();
+  });
 
   const style = document.createElement("style");
   style.id = "site-theme-style";
   style.innerHTML = `
-    /* Animated Soft Aurora Background (Classy Mode) */
+    /* Prevent mobile horizontal overflow */
+    html, body {
+      max-width: 100vw !important;
+      overflow-x: hidden !important;
+    }
+
+    /* Animated Aurora Background (Classy Light Mode) */
     @keyframes classyAurora {
       0%   { background-position: 0% 50%; }
       50%  { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
     }
     @keyframes blobFloat {
-      0%, 100% { transform: translate(0px, 0px) scale(1); }
-      33%      { transform: translate(35px, -25px) scale(1.08); }
-      66%      { transform: translate(-25px, 20px) scale(0.95); }
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33%      { transform: translate(30px, -20px) scale(1.06); }
+      66%      { transform: translate(-20px, 18px) scale(0.95); }
     }
 
     #classy-bg-layer {
@@ -32,51 +38,76 @@
     #classy-bg-layer::before,
     #classy-bg-layer::after {
       content: "";
-      position: absolute; border-radius: 50%; filter: blur(85px); opacity: 0.45;
+      position: absolute; border-radius: 50%; filter: blur(85px); opacity: 0.42;
       animation: blobFloat 14s ease-in-out infinite;
     }
     #classy-bg-layer::before {
-      width: 420px; height: 420px; top: -80px; left: -80px;
+      width: 380px; height: 380px; top: -70px; left: -70px;
       background: radial-gradient(circle, #06b6d4, transparent 70%);
     }
     #classy-bg-layer::after {
-      width: 460px; height: 460px; bottom: -100px; right: -80px;
+      width: 420px; height: 420px; bottom: -90px; right: -70px;
       background: radial-gradient(circle, #8b5cf6, transparent 70%);
       animation-delay: -6s;
     }
 
-    /* Bottom-Left Floating Toggle Button */
+    /* Clean Floating Toggle Pill (Bottom-Left) */
     #site-theme-fab {
-      position: fixed; bottom: 22px; left: 22px; z-index: 9998;
-      background: #0f172a; color: #f8fafc;
-      border: 1px solid rgba(255,255,255,0.18); border-radius: 999px;
-      padding: 10px 18px; font-size: 13px; font-weight: 700;
-      cursor: pointer; box-shadow: 0 8px 24px rgba(15,23,42,0.28);
+      position: fixed; bottom: 18px; left: 16px; z-index: 9998;
+      background: rgba(15, 23, 42, 0.92); color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px;
+      padding: 9px 15px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.25);
       display: flex; align-items: center; gap: 6px;
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       transition: transform 0.2s, box-shadow 0.2s;
       font-family: 'Segoe UI', system-ui, sans-serif;
     }
-    #site-theme-fab:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(15,23,42,0.38); }
+    #site-theme-fab:hover { transform: translateY(-2px); }
 
-    /* Base Classy Mode */
+    /* ================= CLASSY MODE ================= */
     body.site-classy {
       background: transparent !important;
       color: #1e293b !important;
     }
 
-    /* Translucent Frosted Navbar */
+    /* Navbar (Frosted Glass) */
     body.site-classy header,
     body.site-classy nav,
     body.site-classy .navbar {
-      background: rgba(255, 255, 255, 0.72) !important;
+      background: rgba(255, 255, 255, 0.82) !important;
       backdrop-filter: blur(16px) !important;
       -webkit-backdrop-filter: blur(16px) !important;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.85) !important;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05) !important;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.9) !important;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05) !important;
     }
 
-    /* Keep section wrappers clean & transparent */
+    /* FIX: Mobile Slide-Out Menu Drawer (White Frosted + Crisp Dark Links) */
+    body.site-classy .mobile-menu,
+    body.site-classy .nav-links,
+    body.site-classy .nav-menu,
+    body.site-classy .drawer,
+    body.site-classy .sidebar,
+    body.site-classy [class*="mobile-nav"],
+    body.site-classy [class*="nav-drawer"],
+    body.site-classy [class*="menu-open"],
+    body.site-classy ul[class*="nav"] {
+      background: rgba(255, 255, 255, 0.96) !important;
+      backdrop-filter: blur(18px) !important;
+      -webkit-backdrop-filter: blur(18px) !important;
+      border-left: 1px solid #e2e8f0 !important;
+      box-shadow: -8px 0 30px rgba(15, 23, 42, 0.12) !important;
+    }
+    body.site-classy .mobile-menu a,
+    body.site-classy .nav-links a,
+    body.site-classy .nav-menu a,
+    body.site-classy .drawer a,
+    body.site-classy ul[class*="nav"] a {
+      color: #0f172a !important;
+      font-weight: 600 !important;
+    }
+
+    /* Keep section containers transparent */
     body.site-classy section,
     body.site-classy section > div,
     body.site-classy .section-header {
@@ -86,21 +117,23 @@
 
     /* Translucent Glass Cards */
     body.site-classy [class*="card"],
-    body.site-classy [class*="timeline"],
-    body.site-classy [class*="box"],
+    body.site-classy [class*="timeline-content"],
+    body.site-classy [class*="experience-card"],
+    body.site-classy [class*="project-card"],
     body.site-classy [class*="stats"],
     body.site-classy [class*="terminal"],
     body.site-classy pre,
     body.site-classy article {
-      background: rgba(255, 255, 255, 0.65) !important;
+      background: rgba(255, 255, 255, 0.72) !important;
       backdrop-filter: blur(14px) !important;
       -webkit-backdrop-filter: blur(14px) !important;
-      border: 1px solid rgba(255, 255, 255, 0.9) !important;
-      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06) !important;
+      border: 1px solid rgba(255, 255, 255, 0.95) !important;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06) !important;
       color: #1e293b !important;
+      border-radius: 14px !important;
     }
 
-    /* Gradient Brand & Hero Name */
+    /* Gradient Hero Name */
     body.site-classy h1 {
       background: linear-gradient(90deg, #06b6d4, #6366f1, #9333ea) !important;
       -webkit-background-clip: text !important;
@@ -120,7 +153,7 @@
       color: #334155 !important;
     }
 
-    /* Gradient Primary Buttons & AI Launcher */
+    /* Primary Gradient Buttons (Download Resume + AI Launcher) */
     body.site-classy a[href*="cv"],
     body.site-classy a[href*="pdf"],
     body.site-classy .btn-primary,
@@ -137,6 +170,35 @@
       color: #ffffff !important;
     }
 
+    /* Secondary Outlined Button (Explore Projects) */
+    body.site-classy a[href*="project"],
+    body.site-classy .btn-secondary,
+    body.site-classy .btn-outline {
+      background: rgba(255, 255, 255, 0.85) !important;
+      color: #1e293b !important;
+      border: 1.5px solid #cbd5e1 !important;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05) !important;
+    }
+
+    /* FIX: Social Icon Buttons (Clean White Glass + Crisp Dark Icons) */
+    body.site-classy [class*="social"] a,
+    body.site-classy .icon-btn,
+    body.site-classy a[aria-label*="Email"],
+    body.site-classy a[aria-label*="GitHub"],
+    body.site-classy a[aria-label*="LinkedIn"],
+    body.site-classy a[href*="mailto:"],
+    body.site-classy a[href*="tel:"] {
+      background: rgba(255, 255, 255, 0.9) !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #0f172a !important;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06) !important;
+    }
+    body.site-classy [class*="social"] a svg,
+    body.site-classy [class*="social"] a i {
+      color: #0f172a !important;
+      fill: #0f172a !important;
+    }
+
     /* Gradient Date / Pill Badges */
     body.site-classy [class*="badge"],
     body.site-classy [class*="date"] {
@@ -146,18 +208,16 @@
     }
 
     body.site-classy #site-theme-fab {
-      background: rgba(15, 23, 42, 0.9);
-      color: #ffffff;
+      background: #0f172a !important;
+      color: #ffffff !important;
     }
   `;
   document.head.appendChild(style);
 
-  // Inject animated background layer once
-  if (!document.getElementById("classy-bg-layer")) {
-    const bgLayer = document.createElement("div");
-    bgLayer.id = "classy-bg-layer";
-    document.body.prepend(bgLayer);
-  }
+  // Inject animated background layer
+  const bgLayer = document.createElement("div");
+  bgLayer.id = "classy-bg-layer";
+  document.body.prepend(bgLayer);
 
   // Create toggle button
   const btn = document.createElement("button");
