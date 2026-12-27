@@ -189,3 +189,58 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 
 revealElements.forEach(el => revealObserver.observe(el));
+
+// Standalone Dark ↔ Classy Mode Toggle for main.js
+(function () {
+  const siteThemeStyle = document.createElement("style");
+  siteThemeStyle.innerHTML = `
+    #site-theme-fab {
+      position: fixed; bottom: 22px; left: 22px; z-index: 9998;
+      background: #111827; color: #f8fafc;
+      border: 1px solid #334155; border-radius: 999px;
+      padding: 10px 16px; font-size: 13px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      display: flex; align-items: center; gap: 6px; transition: 0.25s;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+    body.site-classy { background: #f8f6f1 !important; color: #1e293b !important; }
+    body.site-classy header, body.site-classy nav, body.site-classy .navbar {
+      background: rgba(255,255,255,0.94) !important; border-bottom: 1px solid #e2ddd2 !important;
+    }
+    body.site-classy h1, body.site-classy h2, body.site-classy h3,
+    body.site-classy p, body.site-classy span, body.site-classy a, body.site-classy li {
+      color: #1f2937 !important;
+    }
+    body.site-classy .card, body.site-classy section > div,
+    body.site-classy pre, body.site-classy code {
+      background-color: #ffffff !important; border-color: #dfd8ca !important;
+      color: #1e293b !important; box-shadow: 0 4px 16px rgba(30,58,95,0.06) !important;
+    }
+    body.site-classy #site-theme-fab {
+      background: #1e3a5f; color: #ffffff; border-color: #1e3a5f;
+    }
+  `;
+  document.head.appendChild(siteThemeStyle);
+
+  const btn = document.createElement("button");
+  btn.id = "site-theme-fab";
+  document.body.appendChild(btn);
+
+  function applyTheme(mode) {
+    const isClassy = mode === "classy";
+    document.body.classList.toggle("site-classy", isClassy);
+    const aiRoot = document.getElementById("ai-suite-root");
+    if (aiRoot) aiRoot.classList.toggle("theme-classy", isClassy);
+    btn.textContent = isClassy ? "🌙 Dark Mode" : "✦ Classy Mode";
+    localStorage.setItem("aayansh_ai_theme", mode);
+  }
+
+  let mode = localStorage.getItem("aayansh_ai_theme") || "dark";
+  applyTheme(mode);
+
+  btn.onclick = () => {
+    mode = mode === "dark" ? "classy" : "dark";
+    applyTheme(mode);
+  };
+})();
+
