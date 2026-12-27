@@ -1,650 +1,442 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>Aayansh Singh Portfolio</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    
-    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900" rel="stylesheet">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aayansh Singh | Software Engineer & Enterprise Systems</title>
+  <meta name="description" content="Portfolio of Aayansh Singh - Software Engineer specializing in Java, Spring Boot, REST APIs, Enterprise Application Support, and Infrastructure Monitoring." />
 
-    <link rel="stylesheet" href="css/open-iconic-bootstrap.min.css">
-    <link rel="stylesheet" href="css/animate.css">
-    
-    <link rel="stylesheet" href="css/owl.carousel.min.css">
-    <link rel="stylesheet" href="css/owl.theme.default.min.css">
-    <link rel="stylesheet" href="css/magnific-popup.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/aos.css">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
-    <link rel="stylesheet" href="css/ionicons.min.css">
-    
-    <link rel="stylesheet" href="css/flaticon.css">
-    <link rel="stylesheet" href="css/icomoon.css">
-    <link rel="stylesheet" href="css/style.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
 
+  <!-- Continuous Animated Backgrounds -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="cyber-grid"></div>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
 
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <a href="#home" class="nav-logo"><span class="logo-bracket">&lt;/&gt;</span> AAYANSH.DEV</a>
 
-<style>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home">01. _home</a></li>
+      <li><a href="#experience">02. _experience</a></li>
+      <li><a href="#skills">03. _skills</a></li>
+      <li><a href="#projects">04. _projects</a></li>
+      <li><a href="#education">05. _education</a></li>
+      <li><a href="#contact">06. _contact</a></li>
+    </ul>
 
-/*======================================
-//--//-->   ABOUT
-======================================*/
+    <div class="nav-right">
+      <div class="status-badge">
+        <span class="pulse-dot"></span>
+        <span>SYSTEM: ONLINE</span>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
 
-.about-mf .box-shadow-full {
-  padding-top: 4rem;
-  padding-bottom: 4rem;
-}
+  <!-- HERO SECTION -->
+  <header id="home" class="hero">
+    <div class="hero-content">
+      <div class="terminal-pill">aayansh@dev:~$ whoami</div>
+      <h1 class="hero-title">
+        <span class="gradient-text">AAYANSH SINGH</span>
+      </h1>
+      <div class="hero-subtitle">
+        <span id="typed-text"></span><span class="cursor">|</span>
+      </div>
+      <p class="hero-desc">
+        Software Engineer with 2.5+ years of experience in Java-based enterprise application support, backend API automation, and infrastructure monitoring within the Insurance domain. Focused on high availability, SLA compliance, SQL investigation, and resilient production systems.
+      </p>
 
-.about-mf .about-img {
-  margin-bottom: 2rem;
-}
+      <div class="hero-meta">
+        <span><i class="fa-solid fa-location-dot"></i> Gurugram, Haryana, India</span>
+        <span><i class="fa-solid fa-envelope"></i> saayansh2002@gmail.com</span>
+        <span><i class="fa-solid fa-phone"></i> +91-6386651299</span>
+      </div>
 
-.about-mf .about-img img {
-  margin-left: 10px;
-}
+      <div class="hero-buttons">
+        <a href="cv.pdf" download="Aayansh_Singh_Resume.pdf" class="btn btn-primary">
+          <i class="fa-solid fa-download"></i> Download Resume (PDF)
+        </a>
+        <a href="#projects" class="btn btn-outline">
+          <i class="fa-solid fa-code"></i> Explore Projects
+        </a>
+      </div>
 
+      <div class="hero-socials">
+        <a href="mailto:saayansh2002@gmail.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
+        <a href="tel:+916386651299" title="Call"><i class="fa-solid fa-phone"></i></a>
+        <a href="https://aayansh3102.github.io/" target="_blank" rel="noopener" title="Portfolio"><i class="fa-solid fa-globe"></i></a>
+        <a href="https://github.com/aayansh3102" target="_blank" rel="noopener" title="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </div>
 
-.skill-mf .progress {
-  /* background-color: #cde1f8; */
-  margin: .5rem 0 1.2rem 0;
-  border-radius: 0;
-  height: .7rem;
-}
-
-.skill-mf .progress .progress-bar {
-  height: .7rem;
-  background-color: #ffbd39;
-}
-
-
-/* Animation styles */
-#typing-animation {
-  position: relative;
-  font-size: 30px;
-  font-weight: bold;
-  color: rgb(255, 255, 255);
-  overflow: hidden;
-  white-space: nowrap;
-  animation: typing 3s steps(20, end) infinite;
-}
-
-#typing-animation:before {
-  content: "";
-  /* position: absolute; */
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 100%;
-  background-color: #ccc;
-  animation: typing-cursor 0.5s ease-in-out infinite;
-}
-
-@keyframes typing {
-  from {
-    width: 0;
-  }
-  to {
-    width: 100%;
-  }
-}
-
-@keyframes typing-cursor {
-  from {
-    width: 5px;
-  }
-  to {
-    width: 0;
-  }
-}
-
-
-/* project image zoom effect */
-
-.zoom-effect {
-  overflow: hidden;
-  transition: transform 0.3s ease-out;
-}
-
-.zoom-effect:hover {
-  transform: scale(1.1);
-}
-
-
-</style>
-
-
-  </head>
-  <body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
-	  
-	  
-    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar ftco-navbar-light site-navbar-target" id="ftco-navbar">
-	    <div class="container">
-	      <a class="navbar-brand" href="index.html">Aayansh Singh</a>
-	      <button class="navbar-toggler js-fh5co-nav-toggle fh5co-nav-toggle" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
-	        <span class="oi oi-menu"></span> Menu
-	      </button>
-
-	      <div class="collapse navbar-collapse" id="ftco-nav">
-	        <ul class="navbar-nav nav ml-auto">
-	          <li class="nav-item"><a href="#home-section" class="nav-link"><span>Home</span></a></li>
-	          <li class="nav-item"><a href="#about-section" class="nav-link"><span>About</span></a></li>
-	          <li class="nav-item"><a href="#resume-section" class="nav-link"><span>Resume</span></a></li>
-	          <li class="nav-item"><a href="#project-section" class="nav-link"><span>Projects</span></a></li>
-	          <li class="nav-item"><a href="#contact-section" class="nav-link"><span>Contact</span></a></li>
-	        </ul>
-	      </div>
-	    </div>
-	  </nav>
-	  <section id="home-section" class="hero">
-		  <div class="home-slider  owl-carousel">
-	       <div class="slider-item ">
-	      	<div class="overlay"></div>
-	         <div class="container">
-	          <div class="row d-md-flex no-gutters slider-text align-items-end justify-content-end" data-scrollax-parent="true">
-	          	<div class="one-third js-fullheight order-md-last img" style="background-image:url(images/bg_1.png);">
-	          	 <div class="overlay"></div>
-	          	</div>
-		          <div class="one-forth d-flex  align-items-center ftco-animate" data-scrollax=" properties: { translateY: '70%' }">
-		          	<div class="text">
-		          		<span class="subheading">Hello!</span>
-			            <h1 class="mb-4 mt-3">I'm <span>Aayansh Singh</span></h1>
-
-						<!-- Element to contain animated typing -->
-						<span id="typing-animation"></span>
-
-						<script>
-
-						// Initialize the typing animation
-						const typingAnimationElement = document.getElementById('typing-animation');
-
-						// Create an array of typing text
-						const typingTexts = [
-						'Java Full Stack Developer  ',
-						'Freelancer ',
-						'Youtber  ',
-						];
-
-						// Create a function to display the typing animation for a given text
-						function playTypingAnimation(text) {
-						// Loop through each character and add it to the element
-						for (let i = 0; i < text.length; i++) {
-							setTimeout(() => {
-							typingAnimationElement.textContent += text[i];
-							}, i * 200); // Increase the delay to slow down the typing animation
-						}
-
-						// Once the animation is complete, reset the text and start over
-						setTimeout(() => {
-							typingAnimationElement.textContent = '';
-							playTypingAnimation(typingTexts[(typingTexts.indexOf(text) + 1) % typingTexts.length]);
-						}, text.length * 200);
-						}
-
-						// Start the typing animation loop
-						playTypingAnimation(typingTexts[0]);
-
-						</script>
-
-						<br>
-						<br>
-			            <h2>JAVA DEVELOPER</h2>
-						<!-- <h2 class="d-flex" style="margin-bottom: 0">With over 5 years of experience</h2> -->
-						<!-- <br> -->
-			            <p><a href="https://www.youtube.com/channel/UCwnB5uTxZ3iE14XyaiWKP0A" class="btn btn-primary py-3 px-4">YouTube</a> 
-							<a href="https://github.com/aayansh3102" class="btn btn-white btn-outline-white py-3 px-4">My works</a></p>
-		            </div>
-		          </div>
-	        	</div>
-	        </div>
-	      </div>
-		</div>
-    </section>
-
-
-
-    <section class="ftco-about img ftco-section ftco-no-pb" id="about-section">
-    	<div class="container">
-			<div class="row">
-				<div class="row d-flex align-items-stretch">
-				<!-- <div class="row d-flex"> -->
-					<div class="col-md-6 col-lg-5 d-flex">
-						<div class="img-about img d-flex align-items-stretch">
-							<div class="overlay">
-								<div class="row">
-									<div class="col-sm-6 col-md-5">
-									  <div class="about-img">
-										<img src="images/about-me.png" class="img-fluid rounded b-shadow-a" alt="">
-									  </div>
-									</div>
-									<!-- Details next to profile image -->
-									<div class="col-sm-6 col-md-7">
-									  <div class="about-info">
-										<p><span class="title-s">Name: </span> <span>Aayansh Singh</span></p>
-										<p><span class="title-s">Job Role: </span> <span>Java Developer</span></p>
-										<p><span class="title-s">Experience: </span> <span>6 Months</span></p>
-										<p><span class="title-s">Address: </span> <span>Noida,U.P, India</span></p>
-									  </div>
-									</div>
-								  </div>
-
-								<div class="skill-mf">
-									<p class="title-s">Skills</p>
-									<span>JAVA</span> <span class="pull-right">90%</span>
-									<div class="progress">
-										<div class="progress-bar" role="progressbar" style="width: 90%;" aria-valuenow="90" aria-valuemin="0"
-											aria-valuemax="100"></div>
-									</div>
-									
-									<span>MySQL</span> <span class="pull-right">70%</span>
-									<div class="progress">
-										<div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0"
-											aria-valuemax="100"></div>
-									</div>
-									
-									<span>Hiernate</span> <span class="pull-right">90%</span>
-									<div class="progress">
-										<div class="progress-bar" role="progressbar" style="width: 90%" aria-valuenow="90" aria-valuemin="0"
-											aria-valuemax="100"></div>
-									</div>
-									
-									<span>Spring Framework</span> <span class="pull-right">85%</span>
-									<div class="progress">
-										<div class="progress-bar" role="progressbar" style="width: 85%" aria-valuenow="85" aria-valuemin="0"
-											aria-valuemax="100"></div>
-									</div>
-									
-									<span>Springboot</span> <span class="pull-right">80%</span>
-									<div class="progress">
-										<div class="progress-bar" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0"
-											aria-valuemax="100"></div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-					
-					<div class="col-md-6 col-lg-7 pl-lg-5 pb-5">
-						<div class="row justify-content-start pb-3">
-							<div class="col-md-12 heading-section ftco-animate">
-								
-								<h1 class="big">About</h1>
-								<h2 class="mb-4">About Me</h2>
-								
-								<p>With over 6 months of comprehensive experience in the field of developement, accompanied by a bachelor's degree in Computer Application. 
-									Proficient in frontend and backend teachnologies like HTML, CSS, JavaScript, JSP, Theme Leaf, Java, MySQL, Hibernate, SpringMVC &amp; Springboot framework. 
-								</p>
-								<ul class="about-info mt-4 px-md-0 px-2">
-									<li class="d-flex"><span>Profile:</span> <span>Java Developer</span></li>
-									<!--<li class="d-flex"><span>Domain:</span> <span>Retail, Ecommerce, BFSI &amp; Digital Marketing</span></li>-->
-									<li class="d-flex"><span>Education:</span> <span>Master of Computer Application</span></li>
-									<li class="d-flex"><span>Language:</span> <span>English, Hindi</span></li>
-									<li class="d-flex"><span>IDE:</span> <span>Eclipse</span></li>
-									<!--<li class="d-flex"><span>Other Skills:</span> <span>Cloud, PySpark, Excel, Git, JIRA, Google Analytics &amp; SEO</span></li>-->
-									<li class="d-flex"><span>Interest:</span> <span>Playing Video Games, Photography &amp; Video Editing</span></li>
-									
-								</ul>
-							</div>
-						</div>
-
-
-						<div class="counter-wrap ftco-animate d-flex mt-md-3">
-							<div class="text">
-								<p class="mb-4">
-									<span class="number" data-number="5">0</span> <span>+</span>
-									<span>&nbsp; Projects completed</span>
-								</p>
-								<p><a href="https://www.linkedin.com/in/aayansh2002/" class="btn btn-primary py-3 px-3">LinkedIn</a></p>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-    </section>
-
-
-
-	
-    <section class="ftco-section ftco-no-pb" id="resume-section">
-    	<div class="container">
-    		<div class="row justify-content-center pb-5">
-          <div class="col-md-10 heading-section text-center ftco-animate">
-          	<h1 class="big big-2">Resume</h1>
-            <h2 class="mb-4">Resume</h2>
-            <p>Full Stack Developer with 6 months of experience in front-end and back-end development, experienced in Java, MySql, Hibernate, and Spring Framework.</p>
-          </div>
+    <div class="hero-visual">
+      <div class="terminal-card">
+        <div class="terminal-header">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="terminal-title">AayanshProfile.java</span>
         </div>
+        <div class="terminal-body">
+<pre><code><span class="code-keyword">public class</span> <span class="code-class">Engineer</span> {
+  <span class="code-prop">String</span> name = <span class="code-string">"Aayansh Singh"</span>;
+  <span class="code-prop">String</span> role = <span class="code-string">"Software Engineer"</span>;
+  <span class="code-prop">String</span> exp  = <span class="code-string">"2.5+ Years"</span>;
+  <span class="code-prop">String</span> domain = <span class="code-string">"Insurance &amp; Enterprise"</span>;
 
-		<div class="row">
-			<h1 class="big-4">Experience</h1>
-			<div class="underline"></div>
-		</div>
-		<br>
-		
-		<div class="row">
-				<div class="col-md-6">
-					<div class="resume-wrap ftco-animate">
-						<span class="date">Jan,2023-July-2023</span>
-						<h2>Java Full Stack Developer</h2>
-						<span class="position">CETPA Infotech Pvt.</span>
-						<p class="mt-4">Cetpa Global is a leading app development, software development and digital marketing agency. 
-							<ul>
-								<li>Analysed ad campaigns, clickstream, and customer surveys data, identified an increasing demand and launched a strategic product line.</li>
-								<li>Developed time series forecasting models to predict sales and optimize marketing budgets, got model performance of 92%.</li>
-								<li>Designed and executed A/B tests, performed rigorous statistical analysis. Led to 20% MoM increase in the conversion rate.</li>
-							</ul>
-						</p>
-					</div>
+  <span class="code-prop">String[]</span> stack = {
+    <span class="code-string">"Java 8"</span>, <span class="code-string">"Spring Boot"</span>, <span class="code-string">"Spring MVC"</span>,
+    <span class="code-string">"JBoss EAP"</span>, <span class="code-string">"Oracle SQL"</span>, <span class="code-string">"Linux"</span>
+  };
 
-				</div>
-
-				<div class="col-md-6">
-					<div class="resume-wrap ftco-animate">
-						<span class="date">2022-2023</span>
-						<h2>Freelancing</h2>
-						<!--<span class="position">iQuanti</span>-->
-						<p class="mt-4">iQuanti is a data-driven digital marketing analytics and solutions company, helps top 100 global brands. 
-							<ul>
-								<li>Performed in-depth market research and analysis to create online pages. Resulted in ~100% website growth and 30% increase in conversion rate YoY.</li>
-								<li>Delivered multiple training and mentorship sessions on analytical tools like SQL, MS Excel, Power BI, Tableau and Python.</li>
-								<li>Performed migration and enhancements for merchandising dashboard, involved data integration and its feature improvement.</li>
-							</ul>
-						</p>
-					</div>
-
-				</div>
-			</div>
-
-		<br>
-		<br>
-
-		<div class="row">
-			<h1 class="big-4">Education</h1>
-			<div class="underline"></div>
-		</div>
-		<br>
-		
-			<div class="row">
-    			<div class="col-md-6">
-    				<div class="resume-wrap ftco-animate">
-    					<span class="date">2021-2023</span>
-    					<h2>Master of Computer Application</h2>
-    					<span class="position">Dr. Rammanohar Lohia Avadh University, Ayodhya</span>
-    					<p class="mt-4">Grade: First class distinction.</p>
-    				</div>
-    			</div>
-
-    			<div class="col-md-6">
-    				<div class="resume-wrap ftco-animate">
-    					<span class="date">2018-2021</span>
-    					<h2>bachelor of Computer Application</h2>
-    					<span class="position">Dr. Rammanohar Lohia Avadh University, Ayodhya</span>
-    					<p class="mt-4">Grade: First class distinction.</p>
-    				</div>
-    			</div>
-
-				<div class="col-md-6">
-    				<div class="resume-wrap ftco-animate">
-    					<span class="date">2018</span>
-    					<h2>Intermediate</h2>
-    					<span class="position">Board of High School and Intermediate Education, Uttar Pradesh </span>
-    					<p class="mt-4">Grade: First class distinction.</p>
-    				</div>
-    			</div>
-
-				<div class="col-md-6">
-    				<div class="resume-wrap ftco-animate">
-    					<span class="date">2016</span>
-    					<h2>Matriculation</h2>
-    					<span class="position">Board of High School and Intermediate Education, Uttar Pradesh </span>
-    					<p class="mt-4">Grade: First class distinction.</p>
-    				</div>
-    			</div>
-    		</div>
-
-    		<div class="row justify-content-center mt-5">
-    			<div class="col-md-6 text-center ftco-animate">
-    				<p><a href="cv.pdf" class="btn btn-primary py-4 px-5">Download CV</a></p>
-    			</div>
-    		</div>
-    	</div>
-    </section>
-
-   
-
-    <!-- <section class="ftco-section" id="project-section">
-      <div class="container">
-        <div class="row justify-content-center mb-5 pb-5">
-          <div class="col-md-7 heading-section text-center ftco-animate">
-            <h1 class="big big-2">Projects</h1>
-            <h2 class="mb-4">Projects</h2>
-            <p>Below are the sample projects on Java, MySQL, Hibernate, Spring Framework and Wordpress/p>
-          </div>
+  <span class="code-comment">// Current Focus</span>
+  <span class="code-prop">String</span> status = <span class="code-string">"Building APIs &amp; Automation"</span>;
+}</code></pre>
         </div>
-        <div class="row d-flex">
-          <div class="col-md-4 d-flex ftco-animate">
-          	<div class="blog-entry justify-content-end">
-              <a href="https://github.com/rishabhnmishra/SQL_Music_Store_Analysis/blob/main/Music_Store_Query.sql" class="block-20 zoom-effect" style="background-image: url('images/proj_1.jpg');">
-              </a>
-              <div class="text mt-3 float-right d-block">
-
-                <h3 class="heading"><a href="https://github.com/rishabhnmishra/SQL_Music_Store_Analysis/blob/main/Music_Store_Query.sql">Digital Music Store Data Analysis using SQL</a></h3>
-                <p>Analyzed music store data using advanced SQL queires to identify gaps and increase the business growth.</p>
-              </div>
-            </div>
+        <div class="terminal-metrics">
+          <div class="metric-box">
+            <span class="metric-val">2.5+</span>
+            <span class="metric-label">Years Exp</span>
           </div>
-          <div class="col-md-4 d-flex ftco-animate">
-          	<div class="blog-entry justify-content-end">
-              <a href="https://github.com/rishabhnmishra/Python_Diwali_Sales_Analysis/blob/main/Diwali_Sales_Analysis.ipynb" class="block-20 zoom-effect" style="background-image: url('images/proj_2.jpg');">
-              </a>
-              <div class="text mt-3 float-right d-block">
-
-                <h3 class="heading"><a href="https://github.com/rishabhnmishra/Python_Diwali_Sales_Analysis/blob/main/Diwali_Sales_Analysis.ipynb">Data Analysis using Python Project for Beginners</a></h3>
-                <p>Performed exploratory data analysis on diwali sales data using Python to improve the customer experience.</p>
-              </div>
-            </div>
+          <div class="metric-box">
+            <span class="metric-val">L1/L2</span>
+            <span class="metric-label">Prod Support</span>
           </div>
-          <div class="col-md-4 d-flex ftco-animate">
-          	<div class="blog-entry">
-              <a href="https://github.com/rishabhnmishra/Madhav_Store_Analysis_PowerBI/blob/main/Madhav%20Store%20dashboard.jpg" class="block-20 zoom-effect" style="background-image: url('images/proj_3.jpg');">
-              </a>
-              <div class="text mt-3 float-right d-block">
-
-                <h3 class="heading"><a href="https://github.com/rishabhnmishra/Madhav_Store_Analysis_PowerBI/blob/main/Madhav%20Store%20dashboard.jpg">Power BI Sales dashboard Project for Beginners</a></h3>
-                <p>Designed a power bi dashboard for Madhav Store to track and analyze the online sales data acorss India.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-	<br>
-		<!-- added justify-content-center to center align the last two projects -->
-		<div class="row d-flex justify-content-center">  
-			<div class="col-md-4 d-flex ftco-animate">
-				<div class="blog-entry justify-content-end">
-				<a href="https://github.com/rishabhnmishra/sales_forecasting/tree/main" class="block-20 zoom-effect" style="background-image: url('images/proj_4.jpg');">
-				</a>
-				<div class="text mt-3 float-right d-block">
-  
-				  <h3 class="heading"><a href="https://github.com/rishabhnmishra/sales_forecasting/tree/main">Sales Forecast- Time Series Forecasting</a></h3>
-				  <p>Used multiple machine learning models to forecast sales (retail store) and performed time series analysis.</p>
-				</div>
-			  </div>
-			</div>
-			<div class="col-md-4 d-flex ftco-animate">
-				<div class="blog-entry justify-content-end">
-				<a href="https://github.com/rishabhnmishra/customer_segmentation/blob/main/Customer_Segmentation-final.ipynb" class="block-20 zoom-effect" style="background-image: url('images/proj_5.jpg');">
-				</a>
-				<div class="text mt-3 float-right d-block">
-  
-				  <h3 class="heading"><a href="https://github.com/rishabhnmishra/customer_segmentation/blob/main/Customer_Segmentation-final.ipynb">Customer Segmentation using clustering model</a></h3>
-				  <p>Developed a ML model to give various recommendations of financial products &amp; services on target customer groups.</p>
-				</div>
-			  </div>
-			</div>
-		 </div>
-	  </div>
-    </section> --!>
-
-	<section class="ftco-section ftco-no-pt ftco-no-pb ftco-counter img" id="section-counter">
-      <div class="container">
-		<div class="row d-md-flex align-items-center">
-          <div class="col-md d-flex justify-content-center counter-wrap ftco-animate">
-            <div class="block-18">
-              <div class="text">
-                <strong class="number" data-number="20">0</strong>
-                <span>Achievements</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md d-flex justify-content-center counter-wrap ftco-animate">
-            <div class="block-18">
-              <div class="text">
-                <strong class="number" data-number="30">0</strong>
-                <span>Projects</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md d-flex justify-content-center counter-wrap ftco-animate">
-            <div class="block-18">
-              <div class="text">
-                <strong class="number" data-number="1000">0</strong>
-                <span>Mentored Students</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md d-flex justify-content-center counter-wrap ftco-animate">
-            <div class="block-18">
-              <div class="text">
-                <strong class="number" data-number="500">0</strong>
-                <span>Cups of coffee</span>
-              </div>
-            </div>
+          <div class="metric-box">
+            <span class="metric-val">99.9%</span>
+            <span class="metric-label">SLA Focus</span>
           </div>
         </div>
       </div>
-	
-	  <div class="ftco-section ftco-hireme img margin-top" style="background-image: url(images/bg_1.jpg)">
-			<!-- <div class="container"> -->
-				<div class="row justify-content-center">
-					<div class="col-md-7 ftco-animate text-center">
-						<h2>More projects on<span> Github  </span> </h2>
-						<div class="heading"> <h4> I love to solve business problems &amp; uncover hidden data stories </h4>
-						<br>
-						<p><a href="https://github.com/aayansh3102" class="btn btn-primary py-3 px-5">GitHub</a></p>
-						</div>
-					</div>
-				</div>
-			<!-- </div> -->
-		</div>
-	</section>
+    </div>
+  </header>
 
+  <!-- EXPERIENCE SECTION -->
+  <section id="experience" class="section reveal">
+    <div class="section-header">
+      <span class="section-tag">// 02. Career Trajectory</span>
+      <h2 class="section-title">Work Experience</h2>
+    </div>
 
-
-    <section class="ftco-section contact-section ftco-no-pb" id="contact-section">
-      <div class="container">
-      	<div class="row justify-content-center mb-5 pb-3">
-          <div class="col-md-7 heading-section text-center ftco-animate">
-            <h1 class="big big-2">Contact</h1>
-            <h2 class="mb-4">Contact Me</h2>
-            <p>Below are the details to reach out to me!</p>
+    <div class="timeline">
+      <!-- Tech Mahindra -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content glass-card">
+          <div class="timeline-top">
+            <div>
+              <h3 class="timeline-role">Software Engineer</h3>
+              <p class="timeline-company">Tech Mahindra Limited &bull; NSEZ, Noida, Uttar Pradesh</p>
+            </div>
+            <span class="timeline-date">Dec 2026 - Present</span>
           </div>
+          <ul class="timeline-list">
+            <li>Developed Java 8-based Servlet REST APIs using Java Servlet API (HttpServlet) for enterprise application integration and business workflow automation.</li>
+            <li>Designed and implemented Controller-Service architecture for API request processing, business logic, and HTTP response handling.</li>
+            <li>Integrated Microsoft SQL Server using JDBC for database operations, including data insertion, retrieval, and SQL query execution.</li>
+            <li>Developed Java-based automation solutions for insurance business processes, including Opportunity ID management and proposal form processing.</li>
+            <li>Performed application debugging, troubleshooting, and database-level investigation to ensure reliable application execution.</li>
+          </ul>
         </div>
+      </div>
 
-        <div class="row d-flex contact-info mb-5">
-          <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-          	<div class="align-self-stretch box p-4 text-center">
-          		<div class="icon d-flex align-items-center justify-content-center">
-          			<span class="icon-map-signs"></span>
-          		</div>
-          		<h3 class="mb-4">Address</h3>
-	            <p>Noida, Uttar Pradesh, India</p>
-	          </div>
+      <!-- Globtier Infotech -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content glass-card">
+          <div class="timeline-top">
+            <div>
+              <h3 class="timeline-role">Application Support Engineer</h3>
+              <p class="timeline-company">Globtier Infotech Limited &bull; Gurugram, Haryana</p>
+            </div>
+            <span class="timeline-date">May 2025 - Dec 2026</span>
           </div>
-          <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-          	<div class="align-self-stretch box p-4 text-center">
-          		<div class="icon d-flex align-items-center justify-content-center">
-          			<span class="icon-phone2"></span>
-          		</div>
-          		<h3 class="mb-4">Contact Number</h3>
-	            <p><a href="tel://+919450099264">+91-9450099264</a></p>
-	          </div>
+          <ul class="timeline-list">
+            <li>Provided L1/L2 support for Java-based insurance applications running on JBoss EAP.</li>
+            <li>Monitored production environments and ensured application availability while maintaining SLA compliance.</li>
+            <li>Analyzed application logs, server logs, and SQL data to investigate and resolve production incidents.</li>
+            <li>Performed Root Cause Analysis (RCA) and coordinated with development teams for issue resolution.</li>
+            <li>Supported application deployments, release validation, and post-deployment monitoring activities.</li>
+            <li>Participated in vulnerability remediation activities by identifying security findings, implementing recommended fixes, and validating remediation.</li>
+            <li>Created and maintained technical documentation, SOPs, and knowledge base articles.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Orient Technologies -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content glass-card">
+          <div class="timeline-top">
+            <div>
+              <h3 class="timeline-role">Infrastructure Monitoring Engineer</h3>
+              <p class="timeline-company">Orient Technologies Limited &bull; Gurugram, Haryana</p>
+            </div>
+            <span class="timeline-date">May 2024 - May 2025</span>
           </div>
-          <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-          	<div class="align-self-stretch box p-4 text-center">
-          		<div class="icon d-flex align-items-center justify-content-center">
-          			<span class="icon-paper-plane"></span>
-          		</div>
-          		<h3 class="mb-4">Email Address</h3>
-	            <p><a href="mailto:aayansh2002@gmail.com">aayansh2002@gmail.com</a></p>
-	          </div>
+          <ul class="timeline-list">
+            <li>Monitored servers and infrastructure components to identify alerts, availability issues, and operational abnormalities.</li>
+            <li>Performed database monitoring and checked database-related alerts to ensure system availability.</li>
+            <li>Used ManageEngine for server and infrastructure monitoring, alert tracking, and issue identification.</li>
+            <li>Performed data center operational activities, including backup tape change and related routine operations.</li>
+            <li>Monitored server and database health and escalated critical alerts to respective infrastructure teams.</li>
+            <li>Maintained daily monitoring records, operational logs, and supported incident management activities.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CETPA Infotech -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content glass-card">
+          <div class="timeline-top">
+            <div>
+              <h3 class="timeline-role">Java Developer Intern</h3>
+              <p class="timeline-company">CETPA Infotech Pvt. Ltd. &bull; Noida</p>
+            </div>
+            <span class="timeline-date">Jan 2023 - Jun 2023</span>
           </div>
-          <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-          	<div class="align-self-stretch box p-4 text-center">
-          		<div class="icon d-flex align-items-center justify-content-center">
-          			<span class="icon-globe"></span>
-          		</div>
-          		<h3 class="mb-4">Download Resume</h3>
-	            <p><a href="cv.pdf">Click Here</a></p>
-	          </div>
+          <ul class="timeline-list">
+            <li>Developed web applications using the Spring MVC framework.</li>
+            <li>Deployed applications on Apache Tomcat Server.</li>
+            <li>Designed and managed MySQL database schemas and queries.</li>
+            <li>Developed responsive user interfaces using HTML, CSS, and JavaScript.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section id="skills" class="section reveal">
+    <div class="section-header">
+      <span class="section-tag">// 03. Technical Capabilities</span>
+      <h2 class="section-title">Skills &amp; Tech Stack</h2>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-category glass-card">
+        <h3><i class="fa-solid fa-code"></i> Languages &amp; Web</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">Java 8</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">HTML5</span>
+          <span class="skill-tag">CSS3</span>
+        </div>
+      </div>
+
+      <div class="skill-category glass-card">
+        <h3><i class="fa-solid fa-layer-group"></i> Frameworks &amp; Servers</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Spring Boot</span>
+          <span class="skill-tag">Spring MVC</span>
+          <span class="skill-tag">Hibernate</span>
+          <span class="skill-tag">Java EE</span>
+          <span class="skill-tag">Java Servlet API</span>
+          <span class="skill-tag">JBoss EAP</span>
+          <span class="skill-tag">Apache Tomcat</span>
+        </div>
+      </div>
+
+      <div class="skill-category glass-card">
+        <h3><i class="fa-solid fa-database"></i> Databases</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Oracle SQL</span>
+          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">Microsoft SQL Server</span>
+          <span class="skill-tag">JDBC</span>
+        </div>
+      </div>
+
+      <div class="skill-category glass-card">
+        <h3><i class="fa-solid fa-toolbox"></i> Tools &amp; OS</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">ServiceNow</span>
+          <span class="skill-tag">Jira</span>
+          <span class="skill-tag">ManageEngine</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">Maven</span>
+          <span class="skill-tag">Eclipse</span>
+          <span class="skill-tag">Linux</span>
+          <span class="skill-tag">Windows</span>
+        </div>
+      </div>
+
+      <div class="skill-category glass-card" style="grid-column: 1 / -1;">
+        <h3><i class="fa-solid fa-shield-halved"></i> Core Competencies</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">L1/L2 Production Support</span>
+          <span class="skill-tag">Incident Management</span>
+          <span class="skill-tag">Root Cause Analysis (RCA)</span>
+          <span class="skill-tag">Application Monitoring</span>
+          <span class="skill-tag">Log Analysis</span>
+          <span class="skill-tag">SQL Investigation</span>
+          <span class="skill-tag">Vulnerability Remediation</span>
+          <span class="skill-tag">Deployment Support</span>
+          <span class="skill-tag">Troubleshooting</span>
+          <span class="skill-tag">Data Center Operations</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section id="projects" class="section reveal">
+    <div class="section-header">
+      <span class="section-tag">// 04. Featured Engineering</span>
+      <h2 class="section-title">Key Projects</h2>
+    </div>
+
+    <div class="projects-grid">
+      <!-- Project 1 -->
+      <div class="project-card glass-card">
+        <div>
+          <div class="project-top">
+            <span class="project-num">PROJECT // 01</span>
+            <span class="project-badge">Automation &amp; API</span>
           </div>
+          <h3 class="project-title">Opportunity ID Automation</h3>
+          <p class="project-desc">
+            Outlook Integration &amp; REST API Development to automate insurance proposal email processing without manual intervention.
+          </p>
+          <ul class="project-points">
+            <li>Automated searching, reading, and extracting proposal details from Microsoft Outlook using JACOB (Java COM Bridge).</li>
+            <li>Built two independent Servlet-based REST APIs for Opportunity creation and retrieval with Controller-Service architecture.</li>
+            <li>Integrated Microsoft SQL Server via JDBC with email validation and duplicate prevention using Outlook Entry IDs.</li>
+            <li>Implemented automated email notifications for real-time workflow tracking and processing updates.</li>
+          </ul>
+        </div>
+        <div class="project-tech">
+          <span>Java 8</span>
+          <span>Servlet REST API</span>
+          <span>JACOB COM</span>
+          <span>MS SQL Server</span>
+          <span>JDBC</span>
+          <span>JSON</span>
+        </div>
+      </div>
 
-		  <div class="container">
-			<br>
-			<br>
-			<div class="row justify-content-center">
-				<div class="col-md-7 ftco-animate text-center">
-					<h2>Have a<span> Question?  </span> <a href="https://forms.gle/Wx8ZRCEQc5KWA2AB9" class="btn btn-primary py-3 px-5">Click Here</a> </h2>
-				</div>
-			</div>
-				<br>
-					<ul class="ftco-footer-social list-unstyled d-flex justify-content-center align-items-center mb-0">
-					  <li class="ftco-animate normal-txt">Find me on  </li>
-					  <li class="ftco-animate"><a href="https://www.youtube.com/UCwnB5uTxZ3iE14XyaiWKP0A"><span class="icon-youtube"></span></a></li>
-					  <li class="ftco-animate"><a href="https://www.linkedin.com/in/aayansh2002/"><span class="icon-linkedin"></span></a></li>  
-					  <li class="ftco-animate"><a href="https://twitter.com/aayansh_singh"><span class="icon-twitter"></span></a></li>
-					  <li class="ftco-animate"><a href="https://www.facebook.com/aayansh2002/"><span class="icon-facebook"></span></a></li>
-				      <li class="ftco-animate"><a href="https://www.instagram.com/a_a_y_a_n_s_h/"><span class="icon-instagram"></span></a></li>
-					</ul>
-				<br>
-		   </div>
-   </div>
- </section>
+      <!-- Project 2 -->
+      <div class="project-card glass-card">
+        <div>
+          <div class="project-top">
+            <span class="project-num">PROJECT // 02</span>
+            <span class="project-badge">Full Stack Web App</span>
+          </div>
+          <h3 class="project-title">Proposal Form Management Web Application</h3>
+          <p class="project-desc">
+            Java-based web platform for managing, downloading, and tracking insurance proposal forms across multiple insurance products.
+          </p>
+          <ul class="project-points">
+            <li>Implemented product-wise proposal form access and dynamic download workflows for users.</li>
+            <li>Generated and printed unique series numbers on proposal forms for identification and audit tracking.</li>
+            <li>Integrated Hibernate and MySQL to manage form records, user details, and download transaction logs.</li>
+            <li>Built responsive, user-friendly interfaces simplifying selection, download, and print operations.</li>
+          </ul>
+        </div>
+        <div class="project-tech">
+          <span>Java</span>
+          <span>Spring MVC</span>
+          <span>Hibernate</span>
+          <span>MySQL</span>
+          <span>HTML5 / CSS3</span>
+          <span>Apache Tomcat</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- EDUCATION & CERTIFICATIONS -->
+  <section id="education" class="section reveal">
+    <div class="section-header">
+      <span class="section-tag">// 05. Academic Background</span>
+      <h2 class="section-title">Education &amp; Certifications</h2>
+    </div>
 
- 
-	
-    <footer class="ftco-footer ftco-section">
-		<div class="container">
-		  <div class="row">
-			<div class="col-md-12 text-center">
-  
-			  <p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-	Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved</a>
-	<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></p>
-			</div>
-		  </div>
-		</div>
-	  </footer>
+    <div class="edu-grid">
+      <div class="edu-card glass-card">
+        <div class="edu-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <h3>Master of Computer Applications (MCA)</h3>
+        <p class="edu-school">Dr. Ram Manohar Lohia Avadh University</p>
+        <span class="edu-year">2021 - 2023</span>
+      </div>
 
+      <div class="edu-card glass-card">
+        <div class="edu-icon"><i class="fa-solid fa-user-graduate"></i></div>
+        <h3>Bachelor of Computer Applications (BCA)</h3>
+        <p class="edu-school">Dr. Ram Manohar Lohia Avadh University</p>
+        <span class="edu-year">2018 - 2021</span>
+      </div>
 
-  <!-- loader -->
-  <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/></svg></div>
+      <div class="edu-card glass-card">
+        <div class="edu-icon"><i class="fa-solid fa-certificate"></i></div>
+        <h3>Java Full Stack Developer Certification</h3>
+        <p class="edu-school">Enterprise Java, Spring MVC, SQL &amp; Web Technologies</p>
+        <span class="edu-year">Certified</span>
+      </div>
+    </div>
+  </section>
 
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="section reveal">
+    <div class="section-header" style="text-align:center;">
+      <span class="section-tag">// 06. Initiate Connection</span>
+      <h2 class="section-title">Get In Touch</h2>
+    </div>
 
-  <script src="js/jquery.min.js"></script>
-  <script src="js/jquery-migrate-3.0.1.min.js"></script>
-  <script src="js/popper.min.js"></script>
-  <script src="js/bootstrap.min.js"></script>
-  <script src="js/jquery.easing.1.3.js"></script>
-  <script src="js/jquery.waypoints.min.js"></script>
-  <script src="js/jquery.stellar.min.js"></script>
-  <script src="js/owl.carousel.min.js"></script>
-  <script src="js/jquery.magnific-popup.min.js"></script>
-  <script src="js/aos.js"></script>
-  <script src="js/jquery.animateNumber.min.js"></script>
-  <script src="js/scrollax.min.js"></script>
-  
+    <div class="contact-card glass-card">
+      <h3>Let's Build Something Reliable</h3>
+      <p>Open to discussing Software Engineering, Java Backend Development, Production Support, and Enterprise Automation opportunities.</p>
+
+      <div class="contact-links">
+        <a href="mailto:saayansh2002@gmail.com" class="contact-item">
+          <i class="fa-solid fa-envelope"></i>
+          <span>saayansh2002@gmail.com</span>
+        </a>
+        <a href="tel:+916386651299" class="contact-item">
+          <i class="fa-solid fa-phone"></i>
+          <span>+91-6386651299</span>
+        </a>
+        <a href="https://aayansh3102.github.io/" target="_blank" rel="noopener" class="contact-item">
+          <i class="fa-solid fa-globe"></i>
+          <span>aayansh3102.github.io</span>
+        </a>
+      </div>
+
+      <a href="cv.pdf" download="Aayansh_Singh_Resume.pdf" class="btn btn-primary">
+        <i class="fa-solid fa-file-arrow-down"></i> Download My Resume (cv.pdf)
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>&copy; 2026 Aayansh Singh &bull; Designed &amp; Engineered with <span style="color:#00f0ff;">&lt;/&gt;</span> &amp; Continuous Canvas Motion</p>
+  </footer>
+
+  <!-- Custom Scripts -->
   <script src="js/main.js"></script>
-    
-  </body>
+</body>
 </html>
